@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sofia 🦋</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #120B08;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 32px 24px;
+    }
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    p { font-size: 15px; color: #D6CBC6; margin-bottom: 24px; line-height: 1.45; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: #C94A62;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .sub {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #A89A94;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sofia 🦋</h1>
+    <p>Ouverture dans votre navigateur…</p>
+    <a id="openBtn" class="btn" href="https://mespages.com/heysofia">Ouvrir dans le navigateur →</a>
+    <a class="sub" href="https://mespages.com/heysofia">Continuer directement</a>
+  </div>
+  <script>
+    (function () {
+      var target = "https://mespages.com/heysofia";
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      var btn = document.getElementById("openBtn");
+
+      if (isAndroid) {
+        var intentUrl = "intent://mespages.com/heysofia#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(target) + ";end";
+        btn.href = intentUrl;
+        btn.textContent = "Ouvrir dans Chrome →";
+        window.location.replace(intentUrl);
+        return;
+      }
+
+      if (isIOS) {
+        var safariUrl = "x-safari-https://mespages.com/heysofia";
+        btn.href = safariUrl;
+        btn.textContent = "Ouvrir dans Safari →";
+        window.location.href = safariUrl;
+        setTimeout(function () {
+          if (!document.hidden) window.location.replace(target);
+        }, 1200);
+        return;
+      }
+
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
